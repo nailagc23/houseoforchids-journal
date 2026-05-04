@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Finance Journal · House of Orchids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #C2728A;
+    --blush-light: #f5e6eb;
+    --blush-pale: #fdf8f6;
+    --plum: #3a2a2e;
+    --muted: #8a6a70;
+    --cream: #faf6f3;
+    --border: #e8d5da;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--plum);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* Header */
+  .site-header {
+    text-align: center;
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 1.25rem;
+  }
+
+  .site-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 8vw, 56px);
+    color: var(--plum);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .site-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .intro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Date bar */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .date-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blush);
+    white-space: nowrap;
+  }
+
+  .date-bar input[type="date"] {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--plum);
+    padding: 4px 0;
+    outline: none;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  /* Cards */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Form fields */
+  .field {
+    margin-bottom: 1.5rem;
+  }
+
+  .field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--plum);
+    padding: 8px 0;
+    outline: none;
+    resize: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--blush);
+  }
+
+  .field textarea {
+    min-height: 60px;
+    line-height: 1.7;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 16px;
+  }
+
+  /* Feeling pills */
+  .pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .pill {
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.05em;
+  }
+
+  .pill:hover { border-color: var(--blush); color: var(--blush); }
+  .pill.active { background: var(--blush); color: white; border-color: var(--blush); }
+
+  /* Shame scale */
+  .shame-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--blush-light);
+  }
+
+  .shame-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .scale-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .scale-end {
+    font-size: 11px;
+    color: var(--blush);
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--blush);
+    height: 4px;
+  }
+
+  .scale-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--blush);
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* Add button */
+  .add-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--blush);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .add-btn:hover { opacity: 0.88; }
+  .add-btn:active { transform: scale(0.99); }
+
+  /* Entries */
+  .entry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--blush-light);
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+  .entry-row:last-child { border-bottom: none; }
+  .entry-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--plum); }
+  .entry-meta { font-size: 12px; color: var(--blush); margin-top: 3px; letter-spacing: 0.03em; }
+  .entry-amount { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--plum); white-space: nowrap; }
+
+  .empty-state {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--border);
+    text-align: center;
+    padding: 1.5rem 0;
+  }
+
+  .total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .total-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .total-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--blush); }
+
+  /* Reflection */
+  .reflection-card {
+    background: var(--blush-pale);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Quote */
+  .manifesto {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .manifesto p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 20px);
+    color: var(--blush);
+    line-height: 1.8;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer a {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--blush);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .footer a:hover { text-decoration: underline; }
+  .footer p { font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: 0.1em; }
+
+  @media (max-width: 480px) {
+    .page { padding: 2rem 1rem 4rem; }
+    .card { padding: 1.5rem; }
+    .two-col { grid-template-columns: 1fr 90px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <div class="eyebrow">House of Orchids · Finance Journal</div>
+    <h1 class="site-title">My Finance Journal</h1>
+    <p class="site-tagline">Money is emotional, not mathematical. Track both.</p>
+    <p class="intro-text">Before you can design a plan, you need to know where you are. This journal is not about restriction. It is about finally, honestly, seeing yourself.</p>
+  </header>
+
+  <div class="date-bar">
+    <span class="date-label">Today</span>
+    <input type="date" id="journal-date">
+  </div>
+
+  <div class="card">
+    <div class="card-label">What did I spend?</div>
+
+    <div class="two-col">
+      <div class="field">
+        <label>What was it</label>
+        <input type="text" id="spend-name" placeholder="groceries, therapy, a dress...">
+      </div>
+      <div class="field">
+        <label>Amount ($)</label>
+        <input type="number" id="spend-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>What was it solving for</label>
+      <textarea id="spend-solving" placeholder="safety, joy, relief, connection, control, rest..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>How did it feel</label>
+      <div class="pills-wrap" id="pills">
+        <button class="pill" onclick="togglePill(this)">free</button>
+        <button class="pill" onclick="togglePill(this)">guilty</button>
+        <button class="pill" onclick="togglePill(this)">relieved</button>
+        <button class="pill" onclick="togglePill(this)">ashamed</button>
+        <button class="pill" onclick="togglePill(this)">joyful</button>
+        <button class="pill" onclick="togglePill(this)">anxious</button>
+        <button class="pill" onclick="togglePill(this)">proud</button>
+        <button class="pill" onclick="togglePill(this)">numb</button>
+        <button class="pill" onclick="togglePill(this)">worthy</button>
+        <button class="pill" onclick="togglePill(this)">small</button>
+        <button class="pill" onclick="togglePill(this)">powerful</button>
+        <button class="pill" onclick="togglePill(this)">reckless</button>
+      </div>
+    </div>
+
+    <div class="shame-section">
+      <p class="shame-question">Did I hesitate? Was I protecting myself — or punishing myself?</p>
+      <div class="scale-wrap">
+        <span class="scale-end">protecting</span>
+        <input type="range" min="1" max="5" value="3" id="shame-scale" oninput="document.getElementById('scale-val').textContent=this.value">
+        <span class="scale-end">punishing</span>
+        <span class="scale-val" id="scale-val">3</span>
+      </div>
+    </div>
+
+    <button class="add-btn" onclick="addEntry()">Add this entry</button>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Today's entries</div>
+    <div id="entries-list"><p class="empty-state">Your entries will appear here.</p></div>
+    <div class="total-bar" id="total-bar" style="display:none">
+      <span class="total-label">Total today</span>
+      <span class="total-val" id="total-val">$0.00</span>
+    </div>
+  </div>
+
+  <div class="reflection-card">
+    <div class="card-label">End of day reflection</div>
+
+    <div class="field">
+      <label>What pattern do I notice today?</label>
+      <textarea placeholder="I spent when I felt lonely. I held back when I felt unworthy..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>What does wanting more feel like right now?</label>
+      <textarea placeholder="In my body, in my chest, in my thoughts..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>One thing I did today that was just for me</label>
+      <textarea placeholder="Even a small one counts."></textarea>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <p>"Financial freedom is not what I want.<br>It is what I am willing to fight for."</p>
+  </div>
+
+  <footer class="footer">
+    <a href="https://houseoforchids.substack.com" target="_blank">Read House of Orchids on Substack →</a>
+    <p>financial freedom · simplicity · rebuilding</p>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('journal-date').valueAsDate = new Date();
+
+  let entries = [];
+  let activeFeelings = [];
+
+  function togglePill(el) {
+    el.classList.toggle('active');
+    const f = el.textContent;
+    if (activeFeelings.includes(f)) {
+      activeFeelings = activeFeelings.filter(x => x !== f);
+    } else {
+      activeFeelings.push(f);
+    }
+  }
+
+  function addEntry() {
+    const name = document.getElementById('spend-name').value.trim();
+    const amount = parseFloat(document.getElementById('spend-amount').value) || 0;
+    const solving = document.getElementById('spend-solving').value.trim();
+    const scale = document.getElementById('shame-scale').value;
+
+    if (!name) {
+      document.getElementById('spend-name').focus();
+      return;
+    }
+
+    entries.push({ name, amount, solving, feelings: [...activeFeelings], scale });
+    renderEntries();
+    resetForm();
+  }
+
+  function resetForm() {
+    document.getElementById('spend-name').value = '';
+    document.getElementById('spend-amount').value = '';
+    document.getElementById('spend-solving').value = '';
+    document.getElementById('shame-scale').value = 3;
+    document.getElementById('scale-val').textContent = '3';
+    document.querySelectorAll('.pill.active').forEach(p => p.classList.remove('active'));
+    activeFeelings = [];
+  }
+
+  function renderEntries() {
+    const list = document.getElementById('entries-list');
+    if (!entries.length) {
+      list.innerHTML = '<p class="empty-state">Your entries will appear here.</p>';
+      document.getElementById('total-bar').style.display = 'none';
+      return;
+    }
+
+    list.innerHTML = entries.map(e => `
+      <div class="entry-row">
+        <div>
+          <div class="entry-name">${e.name}</div>
+          <div class="entry-meta">${e.feelings.length ? e.feelings.join(', ') : 'no feeling tagged'}${e.solving ? ' · ' + e.solving : ''}</div>
+        </div>
+        <div class="entry-amount">$${e.amount.toFixed(2)}</div>
+      </div>
+    `).join('');
+
+    const total = entries.reduce((s, e) => s + e.amount, 0);
+    document.getElementById('total-val').textContent = '$' + total.toFixed(2);
+    document.getElementById('total-bar').style.display = 'flex';
+  }
+</script>
+</body>
+</html>
